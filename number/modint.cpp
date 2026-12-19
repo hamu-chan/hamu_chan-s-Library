@@ -1,6 +1,6 @@
-template <long long m> struct modint {
+template <int m> struct modint {
   long long a;
-  modint(int x = 0) : a(x%m) {}
+  modint (int x = 0) : a(x%m) {}
   modint operator+(modint x) {return *this += x;}
   modint operator-(modint x) {return *this -= x;}
   modint operator*(modint x) {return *this *= x;}
@@ -17,7 +17,7 @@ template <long long m> struct modint {
   }
   modint operator*=(modint x) {
     a = a*x.a%m;
-    return *this;
+    return a;
   }
   modint operator/=(modint x) {
     int k = m-2;
