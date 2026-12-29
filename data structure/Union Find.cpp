@@ -1,8 +1,6 @@
 struct UnionFind {
   vector<int> P;
-  UnionFind (int N) : P(N) {
-    for (int i = 0; i<N; i++) P[i] = -1;
-  }
+  UnionFind (int N) : P(N, -1) {}
   int root (int x) {
     if (P[x] < 0) return x;
     return P[x] = root(P[x]);
