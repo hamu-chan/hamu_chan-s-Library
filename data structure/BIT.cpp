@@ -10,5 +10,7 @@ template <typename S> struct BIT {
     for (; p>0; p-=p&-p) ans += T[p];
     return ans;
   }
-  S sum (int l, int r) {return sum(r)-sum(l);}
+  S sum (int l, int r) {
+    return sum(r)-sum(l);
+  }
 };
