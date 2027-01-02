@@ -12,7 +12,9 @@ template <typename S, S(*op)(S,S), S(*e)(), typename F, S(*mapp)(F,S), F(*comp)(
       lazy[n] = id();
     }
   }
-  void reca (int p) {while (p>>=1) val[p] = op(mapp(lazy[p<<1], val[p<<1]), mapp(lazy[p<<1|1], val[p<<1|1]));}
+  void reca (int p) {
+    while (p>>=1) val[p] = op(mapp(lazy[p<<1], val[p<<1]), mapp(lazy[p<<1|1], val[p<<1|1]));
+  }
   void set (int p, S x) {
     p += N;
     eval(p);
