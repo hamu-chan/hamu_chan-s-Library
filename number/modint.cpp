@@ -4,10 +4,10 @@ template <int mod> struct modint {
     val = x%mod;
     if (val < 0) val += mod;
   }
-  modint operator+(modint x) {return modint(*this) += x;}
-  modint operator-(modint x) {return modint(*this) -= x;}
-  modint operator*(modint x) {return modint(*this) *= x;}
-  modint operator/(modint x) {return modint(*this) /= x;}
+  modint operator+(modint x) {return *this += x;}
+  modint operator-(modint x) {return *this -= x;}
+  modint operator*(modint x) {return *this *= x;}
+  modint operator/(modint x) {return *this /= x;}
   modint operator+=(modint x) {
     val += x.val;
     if (val >= mod) val -= mod;
